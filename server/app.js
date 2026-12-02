@@ -1,3 +1,4 @@
+import { registerFinanceRoutes, receiptAllowed } from './routes/finance.js';
 import { registerEventRoutes } from './routes/events.js';
 import { companyRole, photoAllowed } from './company-access.js';
 import { registerMembershipRoutes } from './routes/memberships.js';
@@ -14,7 +15,7 @@ import { resolveSession } from './auth.js';
 import { can, effectiveRole } from './permissions.js';
 import { seedCatalog } from './seed.js';
 import { snapshotStock } from './services/inventory.js';
-import { PHOTO_RE, LOGO_RE } from './services/photos.js';
+import { PHOTO_RE, LOGO_RE, RECEIPT_RE } from './services/photos.js';
 import { registerUserRoutes } from './routes/users.js';
 import { registerAuthRoutes } from './routes/auth.js';
 import { registerCatalogRoutes } from './routes/catalog.js';
@@ -61,6 +62,7 @@ export async function createApp(cfg) {
   registerMembershipRoutes(router,ctx);
   registerSystemRoutes(router,ctx);
   registerEventRoutes(router,ctx);
+  registerFinanceRoutes(router,ctx);
 
   const cookieBase = `Path=/; HttpOnly; SameSite=Lax${cfg.secureCookies ? '; Secure' : ''}`;
 
@@ -106,10 +108,28 @@ export async function createApp(cfg) {
     let rel;
     try { rel = decodeURIComponent(url.pathname); } catch { throw new HttpError(400, 'Ruta inválida'); }
 
+    // Solo recursos OCR expresamente permitidos. Nunca servir node_modules en general.
+    if (rel.startsWith('/ocr/')) {
+      const files={'/ocr/tesseract.min.js':'tesseract.js/dist/tesseract.min.js','/ocr/worker.min.js':'tesseract.js/dist/worker.min.js','/ocr/lang/spa.traineddata.gz':'@tesseract.js-data/spa/4.0.0_best_int/spa.traineddata.gz'};
+      let file=files[rel];
+      if(/^\/ocr\/core\/tesseract-core(?:-simd|-lstm|-simd-lstm)?\.wasm(?:\.js)?$/.test(rel))file='tesseract.js-core/'+path.basename(rel);
+      if(!file)throw new HttpError(404,'Recurso no encontrado');
+      res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; img-src 'self' data: blob:");
+      if(!serveFile(req,res,path.join(cfg.root,'node_modules',file),{publicAsset:true,versioned:true}))throw new HttpError(404,'Recursos OCR no instalados');
+      return;
+    }
     if (rel.startsWith('/uploads/')) {
       const name = rel.slice('/uploads/'.length);
       const session = (await resolveSession(db, parseCookies(req.headers.cookie).sid, cfg.sessionDays));
       if (!session) throw new HttpError(401, 'Debes iniciar sesión');
+      if (RECEIPT_RE.test(name)) {
+        if(!await receiptAllowed(db,session.user,name))throw new HttpError(404,'Archivo no encontrado');
+        let data;
+        if(cfg.databaseUrl)data=await getPhoto(cfg,name);
+        else {try{data=fs.readFileSync(path.join(cfg.uploadsDir,name));}catch{throw new HttpError(404,'Archivo no encontrado');}}
+        res.writeHead(200,{'Content-Type':photoType(name),'Content-Length':data.length,'Cache-Control':'private, no-store'});
+        res.end(req.method==='HEAD'?undefined:data);return;
+      }
       if (LOGO_RE.test(name)) {
         const co=await db.prepare('SELECT id FROM companies WHERE logo=?').get(name);
         if (!co || !(await companyRole(db,session.user,co.id))) throw new HttpError(404,'Archivo no encontrado');

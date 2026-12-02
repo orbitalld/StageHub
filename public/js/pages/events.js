@@ -1,9 +1,9 @@
-import {createSelection} from '../event-selection.js?v=0.5.5';
-import {get,post,put,del} from '../api.js?v=0.5.5';
-import {appendSafe, replaceSafe, joinText, present, h,clear,field,toast,modal,guarded,badge,confirmDialog} from '../ui.js?v=0.5.5';
-import {state, refreshPage} from '../state.js?v=0.5.5';
-import {workbook, technicalDocx} from '../event-export.js?v=0.5.5';
-import {technicalReport, technicalText} from '../event-technical.js?v=0.5.5';
+import {createSelection} from '../event-selection.js?v=0.5.7';
+import {get,post,put,del} from '../api.js?v=0.5.7';
+import {appendSafe, replaceSafe, joinText, present, h,clear,field,toast,modal,guarded,badge,confirmDialog} from '../ui.js?v=0.5.7';
+import {state, refreshPage} from '../state.js?v=0.5.7';
+import {workbook, technicalDocx} from '../event-export.js?v=0.5.7';
+import {technicalReport, technicalText} from '../event-technical.js?v=0.5.7';
 const status={draft:'Borrador',planning:'En planificación',confirmed:'Confirmado',setup:'En montaje',running:'En ejecución',teardown:'En desmontaje',return_pending:'Pendiente de devolución',finished:'Finalizado',cancelled:'Cancelado'};
 const pieceStatus={pending:'Pendiente de preparar',prepared:'Preparado',loaded:'Cargado',delivered:'Entregado',installed:'Instalado',dismantled:'Desmontado',returned:'Devuelto',damaged:'Devuelto con daños',lost:'Extraviado',released:'Liberado'};
 const lineStatus={draft:'Borrador',pending:'Solicitud pendiente',rejected:'Rechazada',approved:'Aprobada',reserved:'Reservada',released:'Liberada'};

@@ -1,6 +1,6 @@
 {
   "name": "stagehub",
-  "version": "0.5.5",
+  "version": "0.5.7",
   "description": "StageHub: inventario t\u00e9cnico local o Supabase PostgreSQL",
   "private": true,
   "type": "module",
@@ -17,6 +17,9 @@
     "smoke": "node --env-file-if-exists=.env scripts/smoke.js"
   },
   "dependencies": {
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.0.0",
+    "@tesseract.js-data/spa": "1.0.0"
   }
 }

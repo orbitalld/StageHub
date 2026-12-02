@@ -314,7 +314,7 @@ body { height: auto; min-height: 100vh; }
  .technical-warning{font-weight:bold}
 }
 
-/* v0.5.5: filas de selección con altura intrínseca; sin compresión de grid
+/* v0.5.7: filas de selección con altura intrínseca; sin compresión de grid
    ni scroll anidado en móviles, incluso con nombres de varias líneas. */
 .event-picker-modal .event-choice-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .event-picker-modal .event-choice-body > * { flex: 0 0 auto; min-width: 0; }
@@ -335,3 +335,5 @@ body { height: auto; min-height: 100vh; }
   .event-picker-modal .event-picker-body > *, .event-picker-modal .event-picker-body > .stack > * { flex: 0 0 auto; }
   .event-picker-modal .modal-body { overflow-x: hidden; overflow-y: auto; }
 }
+/* Gastos y boletas: controles amplios, comprobantes privados y sin recarga de página. */
+.finance-card{min-width:0;overflow-wrap:anywhere;margin:8px 0}.finance-card .btn{white-space:normal}.finance-preview{display:block;width:auto;max-width:100%;max-height:360px;object-fit:contain;align-self:center;border-radius:8px}.finance-preview[hidden]{display:none}.finance-print-photo{max-width:100%;max-height:210mm;object-fit:contain}.finance-card .event-fields{margin:0}.finance-card input,.finance-card select{max-width:100%;min-width:0}.finance-card .row{gap:10px}@media(max-width:700px){.finance-card .btn{min-height:44px}.finance-card .row.wrap>.btn{flex:1 1 100%}.finance-card .event-stat-grid{grid-template-columns:1fr}.finance-preview{max-height:270px}}@media print{.finance-print{font-family:Arial,sans-serif}.finance-print-photo{display:block;margin:auto}}

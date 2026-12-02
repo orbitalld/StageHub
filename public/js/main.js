@@ -1,41 +1,43 @@
-import {commitView} from './view-refresh.js?v=0.5.5';
-import { get, post } from './api.js?v=0.5.5';
-import { state, selectCompany, can } from './state.js?v=0.5.5';
-import { h, icon, clear, toast, modal, field, guarded } from './ui.js?v=0.5.5';
+import {commitView} from './view-refresh.js?v=0.5.7';
+import { get, post } from './api.js?v=0.5.7';
+import { state, selectCompany, can } from './state.js?v=0.5.7';
+import { h, icon, clear, toast, modal, field, guarded } from './ui.js?v=0.5.7';
 
-import { versionIndicator } from './version-indicator.js?v=0.5.5';
+import { versionIndicator } from './version-indicator.js?v=0.5.7';
 
 const root = document.getElementById('app');
 
 function brand(compact = false) {
   return h('div', { class: 'brand' + (compact ? ' brand-compact' : '') },
-    h('img', { class: 'brand-emblem', src: '/assets/stagehub-emblem.png?v=0.5.5', alt: '', width: 44, height: 44 }),
-    h('img', { class: 'brand-wordmark', src: '/assets/stagehub-wordmark.png?v=0.5.5', alt: 'StageHub' }));
+    h('img', { class: 'brand-emblem', src: '/assets/stagehub-emblem.png?v=0.5.7', alt: '', width: 44, height: 44 }),
+    h('img', { class: 'brand-wordmark', src: '/assets/stagehub-wordmark.png?v=0.5.7', alt: 'StageHub' }));
 }
 
 const lazy = (load, name) => async (...args) => (await load())[name](...args);
 const ROUTES = [
-  [/^#\/events\/availability$/, lazy(() => import('./pages/events.js?v=0.5.5'), 'availabilityPage'), 'events'],
-  [/^#\/events\/trash$/, lazy(() => import('./pages/events.js?v=0.5.5'), 'eventTrashPage'), 'events'],
-  [/^#\/events\/permissions\/(\d+)$/, lazy(() => import('./pages/events.js?v=0.5.5'), 'eventPermissionsPage'), 'events'],
-  [/^#\/events\/(\d+)$/, lazy(() => import('./pages/events.js?v=0.5.5'), 'eventPage'), 'events'],
-  [/^#\/events$/, lazy(() => import('./pages/events.js?v=0.5.5'), 'default'), 'events'],
-  [/^#\/system$/, lazy(() => import('./pages/system.js?v=0.5.5'), 'default'), 'system'],
-  [/^#\/companies\/trash$/, lazy(() => import('./pages/companies.js?v=0.5.5'), 'trashPage'), 'companies'],
-  [/^#\/requests$/, lazy(() => import('./pages/members.js?v=0.5.5'), 'requestsPage'), 'requests'],
-  [/^#\/companies\/(\d+)\/members$/, lazy(() => import('./pages/members.js?v=0.5.5'), 'membersPage'), 'companies'],
-  [/^#\/companies$/, lazy(() => import('./pages/companies.js?v=0.5.5'), 'default'), 'companies'],
-  [/^#\/dashboard$/, lazy(() => import('./pages/companies.js?v=0.5.5'), 'overviewPage'), 'dashboard'],
-  [/^#\/dashboard\/company$/, lazy(() => import('./pages/dashboard.js?v=0.5.5'), 'default'), 'dashboard'],
-  [/^#\/users$/, lazy(() => import('./pages/users.js?v=0.5.5'), 'default'), 'users'],
-  [/^#\/inventory$/, lazy(() => import('./pages/inventory.js?v=0.5.5'), 'default'), 'inventory'],
-  [/^#\/inventory\/(\d+)$/, lazy(() => import('./pages/item.js?v=0.5.5'), 'default'), 'inventory'],
-  [/^#\/categories$/, lazy(() => import('./pages/categories.js?v=0.5.5'), 'default'), 'categories'],
+  [/^#\/finance$/, lazy(() => import('./pages/finance.js?v=0.5.7'), 'default'), 'finance'],
+  [/^#\/events\/availability$/, lazy(() => import('./pages/events.js?v=0.5.7'), 'availabilityPage'), 'events'],
+  [/^#\/events\/trash$/, lazy(() => import('./pages/events.js?v=0.5.7'), 'eventTrashPage'), 'events'],
+  [/^#\/events\/permissions\/(\d+)$/, lazy(() => import('./pages/events.js?v=0.5.7'), 'eventPermissionsPage'), 'events'],
+  [/^#\/events\/(\d+)$/, lazy(() => import('./pages/events.js?v=0.5.7'), 'eventPage'), 'events'],
+  [/^#\/events$/, lazy(() => import('./pages/events.js?v=0.5.7'), 'default'), 'events'],
+  [/^#\/system$/, lazy(() => import('./pages/system.js?v=0.5.7'), 'default'), 'system'],
+  [/^#\/companies\/trash$/, lazy(() => import('./pages/companies.js?v=0.5.7'), 'trashPage'), 'companies'],
+  [/^#\/requests$/, lazy(() => import('./pages/members.js?v=0.5.7'), 'requestsPage'), 'requests'],
+  [/^#\/companies\/(\d+)\/members$/, lazy(() => import('./pages/members.js?v=0.5.7'), 'membersPage'), 'companies'],
+  [/^#\/companies$/, lazy(() => import('./pages/companies.js?v=0.5.7'), 'default'), 'companies'],
+  [/^#\/dashboard$/, lazy(() => import('./pages/companies.js?v=0.5.7'), 'overviewPage'), 'dashboard'],
+  [/^#\/dashboard\/company$/, lazy(() => import('./pages/dashboard.js?v=0.5.7'), 'default'), 'dashboard'],
+  [/^#\/users$/, lazy(() => import('./pages/users.js?v=0.5.7'), 'default'), 'users'],
+  [/^#\/inventory$/, lazy(() => import('./pages/inventory.js?v=0.5.7'), 'default'), 'inventory'],
+  [/^#\/inventory\/(\d+)$/, lazy(() => import('./pages/item.js?v=0.5.7'), 'default'), 'inventory'],
+  [/^#\/categories$/, lazy(() => import('./pages/categories.js?v=0.5.7'), 'default'), 'categories'],
 ];
 const NAV = [
   ['dashboard', 'Panel principal', 'dashboard', '#/dashboard'],
   ['companies', 'Empresas', 'building', '#/companies'],
   ['events', 'Eventos', 'calendar', '#/events'],
+  ['finance', 'Gastos y boletas', 'wallet', '#/finance'],
   ['requests', 'Solicitudes', 'user', '#/requests'],
   ['users', 'Administración de usuarios', 'lock', '#/users'],
   ['system', 'Administración del sistema', 'lock', '#/system'],
@@ -96,7 +98,7 @@ async function renderShell({companies, preserve=false} = {}) {
   try { companies = companies ?? await get('/api/companies'); } catch(e){if(mine===renderToken)return renderFatal(e.message);return;}
   if (mine !== renderToken || !state.user) return;
   state.companies = companies;
-  if(!state.companies.length&&!['#/dashboard','#/companies','#/companies/trash','#/requests','#/users','#/system','#/events'].includes(location.hash))location.hash='#/dashboard';
+  if(!state.companies.length&&!['#/dashboard','#/companies','#/companies/trash','#/requests','#/users','#/system','#/events','#/finance'].includes(location.hash))location.hash='#/dashboard';
   const stored=Number(sessionStorage.getItem('stagehub-company') || 1);
   state.companyId=state.companies.some(c=>c.id===stored)?stored:state.companies[0]?.id || 0;
   navLinks = {};

@@ -6,6 +6,7 @@ import { HttpError } from '../http.js';
 import { putPhoto, deletePhoto } from '../storage.js';
 
 export const PHOTO_RE = /^[a-f0-9]{32}\.(jpg|png|webp)$/;
+export const RECEIPT_RE = /^receipt-[a-f0-9]{32}\.(jpg|png|webp)$/;
 export const LOGO_RE = /^logo-[a-f0-9]{32}\.(jpg|png|webp)$/;
 export const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 export const MAX_PHOTO_BYTES = 6 * 1024 * 1024;
@@ -17,12 +18,12 @@ function detectExt(buf) {
   return null;
 }
 
-export async function savePhoto(cfg, buf, { logo = false } = {}) {
+export async function savePhoto(cfg, buf, { logo = false, receipt = false } = {}) {
   if (buf.length > (logo ? MAX_LOGO_BYTES : MAX_PHOTO_BYTES)) throw new HttpError(413, "La imagen supera el tamaño máximo permitido");
   const ext = detectExt(buf);
   if (!ext) throw new HttpError(415, 'El archivo no es una imagen válida (se admite JPG, PNG o WebP)');
   fs.mkdirSync(cfg.uploadsDir, { recursive: true });
-  const name = `${logo ? "logo-" : ""}${crypto.randomBytes(16).toString('hex')}.${ext}`;
+  const name = `${receipt ? "receipt-" : logo ? "logo-" : ""}${crypto.randomBytes(16).toString('hex')}.${ext}`;
   if (cfg.databaseUrl) await putPhoto(cfg,name,buf);
   else fs.writeFileSync(path.join(cfg.uploadsDir, name), buf);
   return name;
