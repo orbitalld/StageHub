@@ -1,9 +1,9 @@
-import { get, del } from '../api.js?v=0.5.8';
-import { can, state, companyName } from '../state.js?v=0.5.8';
-import {appendSafe, replaceSafe,  h, icon, badge, fmtNum, MODE_LABEL, STOCK_STATUS, toast, confirmDialog, debounce, clear } from '../ui.js?v=0.5.8';
-import { openItemForm } from './item-form.js?v=0.5.8';
+import { get, del } from '../api.js?v=0.5.9';
+import { can, state, companyName } from '../state.js?v=0.5.9';
+import {appendSafe, replaceSafe,  h, icon, badge, fmtNum, MODE_LABEL, STOCK_STATUS, toast, confirmDialog, debounce, clear } from '../ui.js?v=0.5.9';
+import { openItemForm } from './item-form.js?v=0.5.9';
 
-import { copyItemInformation } from '../item-summary.js?v=0.5.8';
+import { copyItemInformation } from '../item-summary.js?v=0.5.9';
 
 const SORTABLE = { name: 'Equipo', code: 'Código', category: 'Categoría', total: 'Total', available: 'Disp.' };
 

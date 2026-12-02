@@ -337,3 +337,24 @@ body { height: auto; min-height: 100vh; }
 }
 /* Gastos y boletas: controles amplios, comprobantes privados y sin recarga de página. */
 .finance-card{min-width:0;overflow-wrap:anywhere;margin:8px 0}.finance-card .btn{white-space:normal}.finance-preview{display:block;width:auto;max-width:100%;max-height:360px;object-fit:contain;align-self:center;border-radius:8px}.finance-preview[hidden]{display:none}.finance-print-photo{max-width:100%;max-height:210mm;object-fit:contain}.finance-card .event-fields{margin:0}.finance-card input,.finance-card select{max-width:100%;min-width:0}.finance-card .row{gap:10px}@media(max-width:700px){.finance-card .btn{min-height:44px}.finance-card .row.wrap>.btn{flex:1 1 100%}.finance-card .event-stat-grid{grid-template-columns:1fr}.finance-preview{max-height:270px}}@media print{.finance-print{font-family:Arial,sans-serif}.finance-print-photo{display:block;margin:auto}}
+
+/* Monitor de despliegues: ratón, teclado y toque. */
+.deploy-monitor{min-width:0;scroll-margin-top:84px;}
+.deploy-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+.deploy-stage{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:8px 0;background:none;border:0;color:inherit;text-align:center;cursor:pointer;min-height:54px;}
+.deploy-stage:focus-visible{outline:2px solid #a78bfa;outline-offset:2px;border-radius:5px;}
+.deploy-segment{height:12px;border-radius:4px;background:#596273;display:block;}
+.deploy-stage.complete .deploy-segment{background:#22a96b;}
+.deploy-stage.active .deploy-segment{background:#8b5cf6;box-shadow:0 0 10px #8b5cf655;animation:deploy-pulse 1.8s ease-in-out infinite;}
+.deploy-stage.failed .deploy-segment{background:#dc424d;}
+.deploy-stage.unconfirmed .deploy-segment,.deploy-stage.unknown .deploy-segment{background:repeating-linear-gradient(135deg,#626c7d 0 4px,#424957 4px 8px);}
+.deploy-stage-name{font-size:11px;overflow-wrap:anywhere;line-height:1.2;}
+.deploy-stage-hint{border:1px solid var(--border);border-radius:8px;padding:12px;min-height:80px;overflow-wrap:anywhere;}
+.deploy-stage-hint p{margin:5px 0 0;}
+.deploy-logs{height:clamp(180px,38vh,400px);overflow:auto;overscroll-behavior:contain;border:1px solid #374151;border-radius:8px;background:#0c1018;color:#dbe3ee;padding:10px;min-width:0;}
+.deploy-log-line{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 0;border-bottom:1px solid #232a36;}
+.deploy-log-line.error{color:#fca5a5;}.deploy-log-line.warn{color:#fde68a;}.deploy-log-line .muted{color:#94a3b8;}
+.deploy-log-controls input,.deploy-log-controls select{flex:1;min-width:120px;}
+@keyframes deploy-pulse{50%{opacity:.55;}}
+@media(prefers-reduced-motion:reduce){.deploy-stage.active .deploy-segment{animation:none;}}
+@media(max-width:520px){.deploy-progress{gap:4px;}.deploy-stage-name{font-size:10px;}.deploy-monitor .btn{flex:1 1 130px;}.deploy-log-controls input,.deploy-log-controls select{width:100%;flex:1 1 100%;}.deploy-logs{height:260px;}}

@@ -1,7 +1,7 @@
-import { get, post, put, api, del } from '../api.js?v=0.5.8';
-import { roles } from './members.js?v=0.5.8';
-import { can, state, selectCompany, refreshPage } from '../state.js?v=0.5.8';
-import {appendSafe,  h, icon, badge, field, modal, guarded, fmtNum, toast, confirmDialog } from '../ui.js?v=0.5.8';
+import { get, post, put, api, del } from '../api.js?v=0.5.9';
+import { roles } from './members.js?v=0.5.9';
+import { can, state, selectCompany, refreshPage } from '../state.js?v=0.5.9';
+import {appendSafe,  h, icon, badge, field, modal, guarded, fmtNum, toast, confirmDialog } from '../ui.js?v=0.5.9';
 
 export default async function companiesPage(el, _params, overview=false) {
   const companies=await get('/api/companies');

@@ -1,0 +1,488 @@
+
+> stagehub@0.5.9 test
+> node --disable-warning=ExperimentalWarning --test "tests/**/*.test.js"
+
+TAP version 13
+# Subtest: identidad e iconos web públicos: manifest válido, imágenes del tamaño declarado y API aún privada
+ok 1 - identidad e iconos web públicos: manifest válido, imágenes del tamaño declarado y API aún privada
+  ---
+  duration_ms: 79.171155
+  type: 'test'
+  ...
+# Subtest: Empresas y dashboard no muestran null ni datos opcionales vacíos
+ok 2 - Empresas y dashboard no muestran null ni datos opcionales vacíos
+  ---
+  duration_ms: 29.840117
+  type: 'test'
+  ...
+# Subtest: migración de inventario previo asigna empresas sin perder equipos, unidades, historial o evolución
+ok 3 - migración de inventario previo asigna empresas sin perder equipos, unidades, historial o evolución
+  ---
+  duration_ms: 17.301775
+  type: 'test'
+  ...
+# Subtest: API de empresas: separación, permisos, inventario, unidades, historial, traslado y persistencia
+ok 4 - API de empresas: separación, permisos, inventario, unidades, historial, traslado y persistencia
+  ---
+  duration_ms: 253.730345
+  type: 'test'
+  ...
+# Subtest: PostgreSQL devuelve ID de empresa y compila snapshot compuesto
+ok 5 - PostgreSQL devuelve ID de empresa y compila snapshot compuesto
+  ---
+  duration_ms: 0.982154
+  type: 'test'
+  ...
+# Subtest: progreso usa estados confirmados y no inventa preparación opcional ni éxito de cancelación
+ok 6 - progreso usa estados confirmados y no inventa preparación opcional ni éxito de cancelación
+  ---
+  duration_ms: 0.760147
+  type: 'test'
+  ...
+# Subtest: redacción, clasificación y diagnósticos sin confundir éxito con fallo
+ok 7 - redacción, clasificación y diagnósticos sin confundir éxito con fallo
+  ---
+  duration_ms: 3.40163
+  type: 'test'
+  ...
+# Subtest: Selección conserva cantidades entre categorías, evita duplicados y genera un único payload
+ok 8 - Selección conserva cantidades entre categorías, evita duplicados y genera un único payload
+  ---
+  duration_ms: 1.956286
+  type: 'test'
+  ...
+# Subtest: Unidades específicas conservan selección y muestran déficit de unidades no disponibles
+ok 9 - Unidades específicas conservan selección y muestran déficit de unidades no disponibles
+  ---
+  duration_ms: 0.731295
+  type: 'test'
+  ...
+# Subtest: Ficha técnica agrupa categorías, omite vacíos y conserva estados y faltantes
+ok 10 - Ficha técnica agrupa categorías, omite vacíos y conserva estados y faltantes
+  ---
+  duration_ms: 30.024368
+  type: 'test'
+  ...
+# Subtest: Word genera un paquete DOCX real, texto escapado y no modifica Excel
+ok 11 - Word genera un paquete DOCX real, texto escapado y no modifica Excel
+  ---
+  duration_ms: 4.74157
+  type: 'test'
+  ...
+# Subtest: Selector móvil elimina el scroll anidado y conserva guardado general y selección
+ok 12 - Selector móvil elimina el scroll anidado y conserva guardado general y selección
+  ---
+  duration_ms: 5.51011
+  type: 'test'
+  ...
+# Subtest: El selector móvil usa filas flexibles y texto multilínea sin altura fija
+ok 13 - El selector móvil usa filas flexibles y texto multilínea sin altura fija
+  ---
+  duration_ms: 1.175958
+  type: 'test'
+  ...
+# Subtest: Reservas concurrentes, stock operativo, conflictos y cancelación de borradores
+ok 14 - Reservas concurrentes, stock operativo, conflictos y cancelación de borradores
+  ---
+  duration_ms: 148.664759
+  type: 'test'
+  ...
+# Subtest: Reservas no solapadas reutilizan stock; cálculo por pico no suma períodos distintos
+ok 15 - Reservas no solapadas reutilizan stock; cálculo por pico no suma períodos distintos
+  ---
+  duration_ms: 119.349379
+  type: 'test'
+  ...
+# Subtest: Unidades específicas, devolución dañada, cancelación en terreno y recuperación persistente
+ok 16 - Unidades específicas, devolución dañada, cancelación en terreno y recuperación persistente
+  ---
+  duration_ms: 101.196694
+  type: 'test'
+  ...
+# Subtest: Aislamiento de empresas, permisos delegados, solicitud parcial y revocación
+ok 17 - Aislamiento de empresas, permisos delegados, solicitud parcial y revocación
+  ---
+  duration_ms: 377.148786
+  type: 'test'
+  ...
+# Subtest: Intervalos contiguos no se solapan, PostgreSQL parametrizado y exportación XLSX real
+ok 18 - Intervalos contiguos no se solapan, PostgreSQL parametrizado y exportación XLSX real
+  ---
+  duration_ms: 1.814077
+  type: 'test'
+  ...
+# Subtest: Guardado general: altas, edición, retirada, rollback y permisos
+ok 19 - Guardado general: altas, edición, retirada, rollback y permisos
+  ---
+  duration_ms: 165.74753
+  type: 'test'
+  ...
+# Subtest: OCR parser extracts labelled values, preserves operation zeros, excludes subtotal and masked card
+ok 20 - OCR parser extracts labelled values, preserves operation zeros, excludes subtotal and masked card
+  ---
+  duration_ms: 3.080508
+  type: 'test'
+  ...
+# Subtest: Finance API: independent permissions, private images, duplicate receipt, manual review and history
+ok 21 - Finance API: independent permissions, private images, duplicate receipt, manual review and history
+  ---
+  duration_ms: 332.871427
+  type: 'test'
+  ...
+# Subtest: Finance company isolation, expense ownership, event association, edits reset verification
+ok 22 - Finance company isolation, expense ownership, event association, edits reset verification
+  ---
+  duration_ms: 262.072038
+  type: 'test'
+  ...
+# Subtest: Rendición compartida: presupuesto, gastos por autor, saldo, privacidad y cierre
+ok 23 - Rendición compartida: presupuesto, gastos por autor, saldo, privacidad y cierre
+  ---
+  duration_ms: 254.060741
+  type: 'test'
+  ...
+# Subtest: append y replace seguros omiten null, undefined y marcadores vacíos; preservan cero, texto y elementos
+ok 24 - append y replace seguros omiten null, undefined y marcadores vacíos; preservan cero, texto y elementos
+  ---
+  duration_ms: 1.10849
+  type: 'test'
+  ...
+# Subtest: solicitudes de equipos con y sin resultados no muestran null
+ok 25 - solicitudes de equipos con y sin resultados no muestran null
+  ---
+  duration_ms: 23.134128
+  type: 'test'
+  ...
+# Subtest: reemplazo de vista conserva scroll, checklists abiertos y filtros; navegación nueva vuelve arriba
+ok 26 - reemplazo de vista conserva scroll, checklists abiertos y filtros; navegación nueva vuelve arriba
+  ---
+  duration_ms: 0.40148
+  type: 'test'
+  ...
+# Subtest: router real: una actualización lenta de eventos no vacía la pantalla, conserva scroll y descarta respuestas antiguas
+ok 27 - router real: una actualización lenta de eventos no vacía la pantalla, conserva scroll y descarta respuestas antiguas
+  ---
+  duration_ms: 55.593845
+  type: 'test'
+  ...
+# Subtest: barra de despliegue permite inspeccionar etapas por cursor, toque y teclado
+ok 28 - barra de despliegue permite inspeccionar etapas por cursor, toque y teclado
+  ---
+  duration_ms: 2.831583
+  type: 'test'
+  ...
+# Subtest: ficha individual incluye números y notas de estado, sin tokens QR
+ok 29 - ficha individual incluye números y notas de estado, sin tokens QR
+  ---
+  duration_ms: 1.600653
+  type: 'test'
+  ...
+# Subtest: ficha por cantidad no inventa numeración y muestra las notas grupales
+ok 30 - ficha por cantidad no inventa numeración y muestra las notas grupales
+  ---
+  duration_ms: 0.502699
+  type: 'test'
+  ...
+# Subtest: ficha oculta datos opcionales vacíos y distingue una nota de estado no registrada
+ok 31 - ficha oculta datos opcionales vacíos y distingue una nota de estado no registrada
+  ---
+  duration_ms: 0.338147
+  type: 'test'
+  ...
+# Subtest: portapapeles devuelve éxito solo si se escribe y permite alternativa ante rechazo
+ok 32 - portapapeles devuelve éxito solo si se escribe y permite alternativa ante rechazo
+  ---
+  duration_ms: 0.718436
+  type: 'test'
+  ...
+# Subtest: logos: solo Master escribe; lectura autenticada, validación, reemplazo, separación y persistencia
+ok 33 - logos: solo Master escribe; lectura autenticada, validación, reemplazo, separación y persistencia
+  ---
+  duration_ms: 339.808474
+  type: 'test'
+  ...
+# Subtest: migración 0.4.1 a 0.4.2 mantiene empresas y agrega logo opcional; SQL PostgreSQL parametrizado
+ok 34 - migración 0.4.1 a 0.4.2 mantiene empresas y agrega logo opcional; SQL PostgreSQL parametrizado
+  ---
+  duration_ms: 14.769893
+  type: 'test'
+  ...
+# Subtest: Acceso por empresa, creación, solicitudes, permisos delegados, fotos y revocación
+ok 35 - Acceso por empresa, creación, solicitudes, permisos delegados, fotos y revocación
+  ---
+  duration_ms: 556.624554
+  type: 'test'
+  ...
+# Subtest: SQL PostgreSQL de membresía e invitación parametrizados
+ok 36 - SQL PostgreSQL de membresía e invitación parametrizados
+  ---
+  duration_ms: 0.800887
+  type: 'test'
+  ...
+# Subtest: las máquinas se numeran solas 1..n y la numeración continúa
+ok 37 - las máquinas se numeran solas 1..n y la numeración continúa
+  ---
+  duration_ms: 100.350259
+  type: 'test'
+  ...
+# Subtest: numeración inicial personalizada y choques de número
+ok 38 - numeración inicial personalizada y choques de número
+  ---
+  duration_ms: 11.506064
+  type: 'test'
+  ...
+# Subtest: renumerar una máquina: único por equipo, el mismo número puede existir en otro equipo
+ok 39 - renumerar una máquina: único por equipo, el mismo número puede existir en otro equipo
+  ---
+  duration_ms: 11.437373
+  type: 'test'
+  ...
+# Subtest: mantención / fuera de servicio con nota, autor y fecha; se limpia al volver a disponible
+ok 40 - mantención / fuera de servicio con nota, autor y fecha; se limpia al volver a disponible
+  ---
+  duration_ms: 14.544151
+  type: 'test'
+  ...
+# Subtest: el historial conserva las notas con el número de máquina
+ok 41 - el historial conserva las notas con el número de máquina
+  ---
+  duration_ms: 5.662304
+  type: 'test'
+  ...
+# Subtest: búsqueda por número de máquina
+ok 42 - búsqueda por número de máquina
+  ---
+  duration_ms: 5.263368
+  type: 'test'
+  ...
+# Subtest: equipos por cantidad: notas de mantención / fuera de servicio
+ok 43 - equipos por cantidad: notas de mantención / fuera de servicio
+  ---
+  duration_ms: 7.310477
+  type: 'test'
+  ...
+# Subtest: migración 002 sobre una base antigua numera las unidades existentes
+ok 44 - migración 002 sobre una base antigua numera las unidades existentes
+  ---
+  duration_ms: 13.475179
+  type: 'test'
+  ...
+# Subtest: compresión negociada, ETag por variante, caché pública versionada y API privada
+ok 45 - compresión negociada, ETag por variante, caché pública versionada y API privada
+  ---
+  duration_ms: 43.551963
+  type: 'test'
+  ...
+# Subtest: la entrada inicial carga módulos de páginas bajo demanda
+ok 46 - la entrada inicial carga módulos de páginas bajo demanda
+  ---
+  duration_ms: 0.431515
+  type: 'test'
+  ...
+# Subtest: primer arranque: requiere configuración y crea el administrador
+ok 47 - primer arranque: requiere configuración y crea el administrador
+  ---
+  duration_ms: 225.120507
+  type: 'test'
+  ...
+# Subtest: seguridad: sin sesión, sin cabecera CSRF y contraseña errónea
+ok 48 - seguridad: sin sesión, sin cabecera CSRF y contraseña errónea
+  ---
+  duration_ms: 58.368325
+  type: 'test'
+  ...
+# Subtest: catálogo inicial cargado y editable
+ok 49 - catálogo inicial cargado y editable
+  ---
+  duration_ms: 17.8877
+  type: 'test'
+  ...
+# Subtest: equipo individual: unidades, códigos, series únicas y existencias
+ok 50 - equipo individual: unidades, códigos, series únicas y existencias
+  ---
+  duration_ms: 71.614196
+  type: 'test'
+  ...
+# Subtest: equipo por cantidad: validaciones y cálculo
+ok 51 - equipo por cantidad: validaciones y cálculo
+  ---
+  duration_ms: 12.06801
+  type: 'test'
+  ...
+# Subtest: listado: búsqueda, filtros, orden y paginación
+ok 52 - listado: búsqueda, filtros, orden y paginación
+  ---
+  duration_ms: 46.62455
+  type: 'test'
+  ...
+# Subtest: permisos por rol
+ok 53 - permisos por rol
+  ---
+  duration_ms: 63.748158
+  type: 'test'
+  ...
+# Subtest: edición: cambio de modalidad bloqueado con existencias; duplicar; eliminar
+ok 54 - edición: cambio de modalidad bloqueado con existencias; duplicar; eliminar
+  ---
+  duration_ms: 7.663355
+  type: 'test'
+  ...
+# Subtest: categoría con equipos no se puede eliminar
+ok 55 - categoría con equipos no se puede eliminar
+  ---
+  duration_ms: 2.058666
+  type: 'test'
+  ...
+# Subtest: fotografía: solo imágenes reales; se sirve únicamente con sesión
+ok 56 - fotografía: solo imágenes reales; se sirve únicamente con sesión
+  ---
+  duration_ms: 12.4354
+  type: 'test'
+  ...
+# Subtest: historial y panel de control reflejan datos reales
+ok 57 - historial y panel de control reflejan datos reales
+  ---
+  duration_ms: 4.735361
+  type: 'test'
+  ...
+# Subtest: cambio de contraseña
+ok 58 - cambio de contraseña
+  ---
+  duration_ms: 224.038142
+  type: 'test'
+  ...
+# Subtest: logout invalida la sesión y el limitador bloquea fuerza bruta
+ok 59 - logout invalida la sesión y el limitador bloquea fuerza bruta
+  ---
+  duration_ms: 319.20763
+  type: 'test'
+  ...
+# Subtest: migraciones: reabrir la base no reaplica nada y conserva datos
+ok 60 - migraciones: reabrir la base no reaplica nada y conserva datos
+  ---
+  duration_ms: 1.151643
+  type: 'test'
+  ...
+# Subtest: PostgreSQL traduce marcadores, fecha, SQL de búsqueda y RETURNING
+ok 61 - PostgreSQL traduce marcadores, fecha, SQL de búsqueda y RETURNING
+  ---
+  duration_ms: 2.865392
+  type: 'test'
+  ...
+# Subtest: Storage usa bucket privado, clave solo backend y operaciones correctas (HTTP simulado)
+ok 62 - Storage usa bucket privado, clave solo backend y operaciones correctas (HTTP simulado)
+  ---
+  duration_ms: 31.477554
+  type: 'test'
+  ...
+# Subtest: SQL de boletas protege AUTHORIZATION en esquema, INSERT y UPDATE
+ok 63 - SQL de boletas protege AUTHORIZATION en esquema, INSERT y UPDATE
+  ---
+  duration_ms: 25.421866
+  type: 'test'
+  ...
+# Subtest: Migración PG informa línea y SQLSTATE sin publicar datos y solicita rollback
+ok 64 - Migración PG informa línea y SQLSTATE sin publicar datos y solicita rollback
+  ---
+  duration_ms: 3.108089
+  type: 'test'
+  ...
+# Subtest: versiones numéricas, no comparación lexicográfica
+ok 65 - versiones numéricas, no comparación lexicográfica
+  ---
+  duration_ms: 0.954043
+  type: 'test'
+  ...
+# Subtest: versiones reales desde package.json remoto, caché y acceso exclusivo al panel Master
+ok 66 - versiones reales desde package.json remoto, caché y acceso exclusivo al panel Master
+  ---
+  duration_ms: 185.77031
+  type: 'test'
+  ...
+# Subtest: Render: latest, auditoría y bloqueo de duplicados
+ok 67 - Render: latest, auditoría y bloqueo de duplicados
+  ---
+  duration_ms: 178.125478
+  type: 'test'
+  ...
+# Subtest: Render: clear_cache, auditoría y bloqueo de duplicados
+ok 68 - Render: clear_cache, auditoría y bloqueo de duplicados
+  ---
+  duration_ms: 138.953058
+  type: 'test'
+  ...
+# Subtest: Render: rollback, auditoría y bloqueo de duplicados
+ok 69 - Render: rollback, auditoría y bloqueo de duplicados
+  ---
+  duration_ms: 140.607339
+  type: 'test'
+  ...
+# Subtest: despliegue en curso bloquea nuevas solicitudes
+ok 70 - despliegue en curso bloquea nuevas solicitudes
+  ---
+  duration_ms: 153.647108
+  type: 'test'
+  ...
+# Subtest: servicios no configurados o GitHub inaccesible no impiden usar la app
+ok 71 - servicios no configurados o GitHub inaccesible no impiden usar la app
+  ---
+  duration_ms: 132.116868
+  type: 'test'
+  ...
+# Subtest: errores de Render no filtran secretos ni se anuncian como despliegue realizado
+ok 72 - errores de Render no filtran secretos ni se anuncian como despliegue realizado
+  ---
+  duration_ms: 134.295981
+  type: 'test'
+  ...
+# Subtest: monitor: acceso Master, logs acotados, diagnóstico, ocultación y caché
+ok 73 - monitor: acceso Master, logs acotados, diagnóstico, ocultación y caché
+  ---
+  duration_ms: 138.781175
+  type: 'test'
+  ...
+# Subtest: monitor: permiso de logs insuficiente conserva estado y diagnóstico
+ok 74 - monitor: permiso de logs insuficiente conserva estado y diagnóstico
+  ---
+  duration_ms: 128.803877
+  type: 'test'
+  ...
+# Subtest: registro, aprobación, permisos reales por rol, empresas visibles y revocación de sesiones
+ok 75 - registro, aprobación, permisos reales por rol, empresas visibles y revocación de sesiones
+  ---
+  duration_ms: 288.662227
+  type: 'test'
+  ...
+# Subtest: verificación de correo con proveedor HTTP simulado, código de un solo uso y aprobación obligatoria
+ok 76 - verificación de correo con proveedor HTTP simulado, código de un solo uso y aprobación obligatoria
+  ---
+  duration_ms: 172.279539
+  type: 'test'
+  ...
+# Subtest: migración v0.3 conserva usuarios, hashes, sesiones y asigna tres roles
+ok 77 - migración v0.3 conserva usuarios, hashes, sesiones y asigna tres roles
+  ---
+  duration_ms: 12.662153
+  type: 'test'
+  ...
+# Subtest: Master edita nombres, revoca sesiones y elimina cuentas sin perder equipos ni auditoría
+ok 78 - Master edita nombres, revoca sesiones y elimina cuentas sin perder equipos ni auditoría
+  ---
+  duration_ms: 293.688916
+  type: 'test'
+  ...
+# Subtest: Master elimina solicitudes pendientes; Usuario no puede gestionar cuentas y otro Master no puede eliminarse a sí mismo
+ok 79 - Master elimina solicitudes pendientes; Usuario no puede gestionar cuentas y otro Master no puede eliminarse a sí mismo
+  ---
+  duration_ms: 244.779467
+  type: 'test'
+  ...
+1..79
+# tests 79
+# suites 0
+# pass 79
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3318.820011

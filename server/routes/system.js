@@ -3,6 +3,7 @@ import path from 'node:path';
 import { HttpError } from '../http.js';
 import { audit } from '../audit.js';
 import { effectiveRole } from '../permissions.js';
+import { logRedactor, deployProgress, normalizeLogs, diagnose } from '../services/deploy-monitor.js';
 
 // Solo versiones estables numéricas. Nunca ejecutar código procedente de GitHub.
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
@@ -16,10 +17,10 @@ export function compareVersions(a,b) {
   return 0;
 }
 const str=(v,n=160)=>typeof v==='string'?v.slice(0,n):null;
-function deployView(d){
+function deployView(d,redact=v=>v){
   if(!d||!DEPLOY.test(d.id||''))return null;
   return {id:d.id,status:str(d.status,60)||'unknown',commit:SHA.test(d.commit?.id||'')?d.commit.id:null,
-    message:str(d.commit?.message,250),created_at:str(d.createdAt,40),finished_at:str(d.finishedAt,40),trigger:str(d.trigger,40)};
+    message:str(redact(d.commit?.message),250),error_message:str(redact(d.errorMessage),1000),progress:deployProgress(d.status),updated_at:str(d.updatedAt,40),created_at:str(d.createdAt,40),finished_at:str(d.finishedAt,40),trigger:str(d.trigger,40)};
 }
 export function registerSystemRoutes(router,{db,cfg}){
   const installed=JSON.parse(fs.readFileSync(path.join(cfg.root,'package.json'),'utf8')).version;
@@ -29,6 +30,9 @@ export function registerSystemRoutes(router,{db,cfg}){
   const gitBase=`https://api.github.com/repos/${repo}`;
   const renderBase=`https://api.render.com/v1/services/${encodeURIComponent(cfg.renderServiceId)}`;
   let cached=null,cachedAt=0;
+  const redact=logRedactor(cfg);
+  let ownerCache=null;
+  const detailCache=new Map(), detailPending=new Map();
   function master(c){if(effectiveRole(c.user)!=='master')throw new HttpError(403,'Solo el Master global puede administrar el sistema');}
   async function request(url,provider,{method='GET',body}={}){
     const key=provider==='GitHub'?cfg.githubToken:cfg.renderKey;
@@ -64,7 +68,7 @@ export function registerSystemRoutes(router,{db,cfg}){
     if(!renderReady)throw new HttpError(503,'Configura RENDER_API_KEY y RENDER_SERVICE_ID en Render.');
     const r=await request(`${renderBase}/deploys?limit=20`,'Render');
     if(!Array.isArray(r))throw new HttpError(502,'Render: historial no válido');
-    return r.map(x=>deployView(x.deploy)).filter(Boolean);
+    return r.map(x=>deployView(x.deploy,redact)).filter(Boolean);
   }
   async function activity(){return await db.prepare("SELECT ts, username, action, summary FROM audit_log WHERE entity='system_deploy' ORDER BY id DESC LIMIT 30").all();}
   router.add('GET','/api/system/version',{},async c=>{
@@ -75,7 +79,41 @@ export function registerSystemRoutes(router,{db,cfg}){
   router.add('GET','/api/system/status',{},async c=>{
     master(c);const v=await version(c.query.refresh==='1');let list=[],renderError=null;
     try{list=await deploys();}catch(e){renderError=e.message;}
-    return {version:v,repository:repo,branch,render_configured:renderReady,render_error:renderError,deploys:list,live:list.find(d=>d.status==='live')||null,busy:list.some(d=>!terminal.has(d.status)),activity:await activity()};
+    return {version:v,repository:repo,branch,render_dashboard:renderReady?`https://dashboard.render.com/web/${cfg.renderServiceId}`:null,render_configured:renderReady,render_error:renderError,deploys:list,live:list.find(d=>d.status==='live')||null,busy:list.some(d=>!terminal.has(d.status)),activity:await activity()};
+  });
+  // Consultar exclusivamente despliegues del servicio configurado. No aceptar URLs ni ownerIds del cliente.
+  async function details(id){
+    if(!renderReady)throw new HttpError(503,'Configura RENDER_API_KEY y RENDER_SERVICE_ID en Render.');
+    const raw=await request(`${renderBase}/deploys/${id}`,'Render');
+    const d=deployView(raw?.deploy||raw,redact);
+    if(!d||d.id!==id)throw new HttpError(502,'Render: detalle de despliegue no válido.');
+    const result={deploy:d,logs:[],logs_error:null,has_more:false,scope:'Registros del servicio en el intervalo del despliegue; pueden incluir otras instancias.',checked_at:new Date().toISOString()};
+    try{
+      const start=Date.parse(d.created_at||'');const end=d.finished_at?Date.parse(d.finished_at):terminal.has(d.status)?Date.parse(d.updated_at||''):Date.now();
+      if(!Number.isFinite(start)||!Number.isFinite(end)||end<start)throw new Error('Render no informó un intervalo válido para consultar logs.');
+      if(!ownerCache||Date.now()-ownerCache.at>300000){
+        const service=await request(renderBase,'Render');
+        if(service.id!==cfg.renderServiceId||!/^[-\w]{1,120}$/.test(service.ownerId||''))throw new Error('Render no informó el workspace del servicio.');
+        ownerCache={id:service.ownerId,at:Date.now()};
+      }
+      // Limitar a las últimas 100 líneas en total de los tipos solicitados, sin logs de peticiones HTTP.
+      const qs=new URLSearchParams({ownerId:ownerCache.id,resource:cfg.renderServiceId,startTime:new Date(start).toISOString(),endTime:new Date(end).toISOString(),direction:'backward',limit:'100'});
+      qs.append('type','build');qs.append('type','app');
+      const logs=await request(`https://api.render.com/v1/logs?${qs}`,'Render');
+      result.logs=normalizeLogs(logs,redact);result.has_more=logs.hasMore===true;
+    }catch(e){result.logs_error=e instanceof HttpError?e.message:'No se pudieron consultar los registros: '+redact(e.message);}
+    result.diagnosis=diagnose(d.status,result.logs,d.error_message||'');
+    return result;
+  }
+  router.add('GET','/api/system/deploys/:id',{},async c=>{
+    master(c);const id=c.params.id;
+    if(!DEPLOY.test(id||''))throw new HttpError(422,'Despliegue no válido.');
+    const previous=detailCache.get(id);
+    if(previous&&Date.now()-previous.at<10000)return previous.value;
+    if(detailPending.has(id))return await detailPending.get(id);
+    if(detailPending.size>=3)throw new HttpError(429,'Demasiadas consultas simultáneas.');
+    const job=details(id).then(value=>{if(detailCache.size>=20)detailCache.delete(detailCache.keys().next().value);detailCache.set(id,{at:Date.now(),value});return value;});
+    detailPending.set(id,job);try{return await job;}finally{detailPending.delete(id);}
   });
   router.add('POST','/api/system/deploy',{},async c=>{
     master(c);
@@ -97,7 +135,7 @@ export function registerSystemRoutes(router,{db,cfg}){
     await audit(db,c.user,'solicitar','system_deploy',null,label);
     try{
       const result=await request(`${renderBase}/${mode==='rollback'?'rollback':'deploys'}`,'Render',{method:'POST',body:mode==='rollback'?{deployId:target.id}:{clearCache:mode==='clear_cache'?'clear':'do_not_clear'}});
-      const d=deployView(result?.deploy||result);
+      const d=deployView(result?.deploy||result,redact);
       await audit(db,c.user,'aceptado','system_deploy',null,`${label}: solicitud aceptada por Render${d?' ('+d.id+')':''}`);
       c.status=202;return {accepted:true,deploy:d};
     }catch(e){await audit(db,c.user,'no_confirmado','system_deploy',null,`${label}: resultado no confirmado. Consultar Render.`);throw e;}

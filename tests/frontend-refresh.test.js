@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {appendSafe, h, joinText, replaceSafe} from '../public/js/ui.js?v=0.5.8';
-import {commitView} from '../public/js/view-refresh.js?v=0.5.8';
-import {eventRequestsSection} from '../public/js/pages/events.js?v=0.5.8';
+import {appendSafe, h, joinText, replaceSafe} from '../public/js/ui.js?v=0.5.9';
+import {commitView} from '../public/js/view-refresh.js?v=0.5.9';
+import {eventRequestsSection} from '../public/js/pages/events.js?v=0.5.9';
 
 class FakeNode extends EventTarget {
   constructor(tag='',text=''){super();this.tagName=tag.toUpperCase();this.children=[];this._text=text;this.dataset={};this.attrs={};this.style={};this.classList={toggle(){},remove(){},add(){}};this.value='';this.open=false;}
@@ -58,14 +58,14 @@ test('router real: una actualización lenta de eventos no vacía la pantalla, co
   const event=name=>({id:1,company_id:1,company_name:'Empresa',name,status:'draft',start_at:'2026-12-01T12:00:00Z',return_at:'2026-12-02T12:00:00Z',totals:{requested:0,available:0,deficit:0,reserved:0,out:0},lines:[]});
   globalThis.fetch=async url=>{
     if(url==='/api/auth/status')return Response.json({user});if(url==='/api/companies')return Response.json(companies);
-    if(url==='/api/system/version')return Response.json({installed:'0.5.8'});
+    if(url==='/api/system/version')return Response.json({installed:'0.5.9'});
     if(url==='/api/events/companies')return Response.json([{id:1,name:'Empresa',permissions:['create']}]);if(url==='/api/events/occupancy')return Response.json({percent:0});
     if(url==='/api/events'){if(!delay)return Response.json([event('Evento inicial')]);return new Promise(resolve=>pending.push(name=>resolve(Response.json([event(name)]))));}
     throw new Error('URL inesperada '+url);
   };
   const wait=async fn=>{for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,5));}assert.fail('La vista no terminó de actualizar');};
   try{
-    await import('../public/js/main.js?v=0.5.8');await wait(()=>root.textContent.includes('Evento inicial'));
+    await import('../public/js/main.js?v=0.5.9');await wait(()=>root.textContent.includes('Evento inicial'));
     assert.doesNotMatch(root.textContent,/null|undefined/);
     const main=root.querySelectorAll('main')[0];window.scrollY=780;delay=true;
     window.dispatchEvent(new Event('stagehub:refresh'));await wait(()=>pending.length===1);
@@ -75,4 +75,14 @@ test('router real: una actualización lenta de eventos no vacía la pantalla, co
     assert.equal(root.querySelectorAll('main')[0],main);assert.equal(window.scrollY,780);assert.equal(main.attrs['aria-busy'],undefined);
     pending[0]('Respuesta antigua');await new Promise(r=>setTimeout(r,20));assert.doesNotMatch(main.textContent,/Respuesta antigua/);assert.match(main.textContent,/Evento actualizado/);
   }finally{globalThis.setInterval=originalInterval;globalThis.fetch=originalFetch;}
+});
+test('barra de despliegue permite inspeccionar etapas por cursor, toque y teclado',async()=>{
+  const {progressBar}=await import('../public/js/deploy-monitor.js?v=0.5.9');
+  const {deployProgress}=await import('../server/services/deploy-monitor.js');
+  const view=progressBar({progress:deployProgress('update_failed')});
+  const buttons=view.children[1].children;assert.equal(buttons.length,5);
+  assert.match(buttons[3].className,/failed/);assert.equal(buttons[3].attrs['aria-current'],'step');
+  buttons[1].dispatchEvent(new Event('mouseenter'));assert.match(view.children[2].textContent,/instala dependencias/);
+  buttons[2].dispatchEvent(new Event('click'));assert.match(view.children[2].textContent,/puede omitirse/);
+  buttons[4].dispatchEvent(new Event('focus'));assert.match(view.children[2].textContent,/Pendiente/);
 });

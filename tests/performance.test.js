@@ -15,7 +15,7 @@ test('compresión negociada, ETag por variante, caché pública versionada y API
   await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   const base=`http://127.0.0.1:${app.server.address().port}`;
   const request=(url,headers={},method='GET')=>new Promise((resolve,reject)=>{const req=http.request(base+url,{headers,method},res=>{const chunks=[];res.on('data',c=>chunks.push(c));res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body:Buffer.concat(chunks)}));});req.on('error',reject);req.end();});
-  const url='/css/app.css?v=0.5.8';
+  const url='/css/app.css?v=0.5.9';
   const raw=await request(url,{'Accept-Encoding':'identity'});
   const gz=await request(url,{'Accept-Encoding':'gzip'});
   const br=await request(url,{'Accept-Encoding':'gzip;q=0.5, br;q=1'});
