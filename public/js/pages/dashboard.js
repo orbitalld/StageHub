@@ -1,7 +1,7 @@
-import { companyName } from '../state.js?v=0.5.7';
-import { get } from '../api.js?v=0.5.7';
-import {appendSafe,  h, icon, badge, fmtNum, fmtDateTime } from '../ui.js?v=0.5.7';
-import { donut, hbars, line } from '../charts.js?v=0.5.7';
+import { companyName } from '../state.js?v=0.5.8';
+import { get } from '../api.js?v=0.5.8';
+import {appendSafe,  h, icon, badge, fmtNum, fmtDateTime } from '../ui.js?v=0.5.8';
+import { donut, hbars, line } from '../charts.js?v=0.5.8';
 
 export default async function dashboardPage(el) {
   const d = await get('/api/dashboard');

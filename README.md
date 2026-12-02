@@ -186,3 +186,6 @@ Consulta [la guía del módulo financiero](docs/FINANCE-0.5.6.md) antes de despl
 
 ### 0.5.7 — Rendiciones compartidas
 Ver [guía de rendiciones](docs/RENDICIONES-0.5.7.md).
+
+### 0.5.8 — Corrección de arranque PostgreSQL
+Se protege el identificador reservado `"authorization"` en el esquema y en las consultas de boletas. El nombre del campo de la API se conserva. No es necesario reiniciar ni vaciar la base de datos. Ver [guía de actualización](docs/HOTFIX-0.5.8.md).

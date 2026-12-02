@@ -28,7 +28,7 @@ try {
         if(t==='users')row.active=Boolean(row.active);
         const cols=Object.keys(row);if(!cols.every(k=>/^[a-z_]+$/.test(k)))throw new Error('Columna inválida');
         const conflict=t==='companies'?' ON CONFLICT(id) DO UPDATE SET name=excluded.name,rut=excluded.rut,contact=excluded.contact,notes=excluded.notes,logo=excluded.logo,created_at=excluded.created_at':'';
-        await db.prepare(`INSERT INTO ${t}(${cols.join(',')}) VALUES (${cols.map(()=>'?').join(',')})${conflict}`).run(...cols.map(k=>row[k]));
+        await db.prepare(`INSERT INTO ${t}(${cols.map(k=>'"'+k+'"').join(',')}) VALUES (${cols.map(()=>'?').join(',')})${conflict}`).run(...cols.map(k=>row[k]));
       }if(ids.has(t))await db.exec(`SELECT setval(pg_get_serial_sequence('stagehub.${t}','id'),COALESCE(MAX(id),1),COUNT(*)>0) FROM ${t}`);}
     });
   });

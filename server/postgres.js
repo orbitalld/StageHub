@@ -68,5 +68,20 @@ export async function openPostgres(cfg) {
   return db;
 }
 export async function migratePostgres(db,cfg){
-  await db.exec(fs.readFileSync(cfg.postgresSchema,'utf8'));
+  const sql=fs.readFileSync(cfg.postgresSchema,'utf8');
+  try { await db.exec(sql); }
+  catch (err) {
+    // PostgreSQL devuelve la posición en caracteres (no bytes). No publicar SQL ni datos.
+    const pos=Number(err.position);
+    const chars=Array.from(sql);
+    const line=Number.isInteger(pos)&&pos>0&&pos<=chars.length+1
+      ? chars.slice(0,pos-1).join('').split('\n').length : null;
+    const code=/^[0-9A-Z]{5}$/.test(err.code||'')?err.code:'ERROR';
+    const message=`Migración PostgreSQL: ${code}${code==='42601'?' (error de sintaxis)':''}${line?`, línea ${line}`:''}`;
+    try { await db.exec('ROLLBACK'); } catch { /* conservar el error original */ }
+    const failure=new Error(message,{cause:err});
+    failure.code=code;
+    failure.startupContext=message;
+    throw failure;
+  }
 }

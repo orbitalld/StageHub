@@ -1,12 +1,12 @@
-import { get, post } from '../api.js?v=0.5.7';
-import {appendSafe, replaceSafe,  h, clear, badge, confirmDialog, toast } from '../ui.js?v=0.5.7';
-import { state } from '../state.js?v=0.5.7';
+import { get, post } from '../api.js?v=0.5.8';
+import {appendSafe, replaceSafe,  h, clear, badge, confirmDialog, toast } from '../ui.js?v=0.5.8';
+import { state } from '../state.js?v=0.5.8';
 
 const short=sha=>sha?sha.slice(0,8):'No disponible';
 const date=v=>{if(!v)return '—';const d=new Date(v.includes('T')?v:v.replace(' ','T')+'Z');return Number.isNaN(d.valueOf())?'—':d.toLocaleString('es-CL');};
 const labels={live:'En línea',deactivated:'Anterior',created:'Creado',queued:'En cola',build_in_progress:'Compilando',pre_deploy_in_progress:'Preparando',update_in_progress:'Desplegando',build_failed:'Error de compilación',update_failed:'Error de despliegue',pre_deploy_failed:'Error de preparación',canceled:'Cancelado',cancelled:'Cancelado'};
 const statusBadge=d=>badge(labels[d.status]||d.status||'Estado desconocido',d.status==='live'?'ok':d.status?.includes('failed')?'bad':d.status==='deactivated'?'':'warn');
-import {versionLabel} from '../version-indicator.js?v=0.5.7';
+import {versionLabel} from '../version-indicator.js?v=0.5.8';
 export default async function systemPage(root){
   if(state.user?.role!=='master')throw new Error('Solo el Master global puede administrar el sistema.');
   let busy=false;

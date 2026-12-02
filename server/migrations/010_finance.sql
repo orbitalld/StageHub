@@ -6,7 +6,7 @@ CREATE TABLE expenses (
  id INTEGER PRIMARY KEY, company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE RESTRICT,
  event_id INTEGER REFERENCES events(id) ON DELETE SET NULL, created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
  submitted_by TEXT NOT NULL, merchant TEXT NOT NULL, rut TEXT, document_type TEXT NOT NULL CHECK(document_type IN ('boleta','voucher','factura','other')),
- folio TEXT, operation TEXT, authorization TEXT, payment TEXT, purchase_date TEXT NOT NULL, purchase_time TEXT, amount INTEGER NOT NULL CHECK(amount>0),
+ folio TEXT, operation TEXT, "authorization" TEXT, payment TEXT, purchase_date TEXT NOT NULL, purchase_time TEXT, amount INTEGER NOT NULL CHECK(amount>0),
  category TEXT NOT NULL, notes TEXT, receipt TEXT NOT NULL UNIQUE, receipt_hash TEXT NOT NULL, document_key TEXT,
  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected','reimbursed')),
  verification TEXT NOT NULL DEFAULT 'pending' CHECK(verification IN ('pending','matched','not_matched','unavailable')),

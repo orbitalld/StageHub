@@ -1,8 +1,8 @@
-import {get,post,put} from '../api.js?v=0.5.7';
-import {h,field,modal,guarded,toast,replaceSafe,appendSafe,joinText} from '../ui.js?v=0.5.7';
-import {state} from '../state.js?v=0.5.7';
-import {recognizeReceipt} from '../receipt-parser.js?v=0.5.7';
-import {workbook} from '../event-export.js?v=0.5.7';
+import {get,post,put} from '../api.js?v=0.5.8';
+import {h,field,modal,guarded,toast,replaceSafe,appendSafe,joinText} from '../ui.js?v=0.5.8';
+import {state} from '../state.js?v=0.5.8';
+import {recognizeReceipt} from '../receipt-parser.js?v=0.5.8';
+import {workbook} from '../event-export.js?v=0.5.8';
 const labels={pending:'Pendiente',approved:'Aprobado',rejected:'Rechazado',reimbursed:'Reembolsado',matched:'Coincide según revisión manual',not_matched:'No coincide',unavailable:'Consulta no disponible',issuer:'Emisor',sii:'SII',transbank:'Transbank',other:'Otro',boleta:'Boleta electrónica',voucher:'Voucher de pago',factura:'Factura',submit:'Registrar gastos propios',manage:'Gestión financiera',owner:'Propietario / Master',none:'Sin acceso'};
 const money=v=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP'}).format(v);
 const monthNow=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit'}).format(new Date()).replace('/','-');

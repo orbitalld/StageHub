@@ -6,7 +6,7 @@ import { createBackup } from './backup.js';
 const cfg = buildConfig();
 let app;
 try { app=await createApp(cfg); }
-catch(e){console.error('[inicio] '+(e.code||e.message).replace(/postgres(?:ql)?:\/\/[^\s]+/gi,'[URL oculta]'));process.exit(1);}
+catch(e){console.error('[inicio] '+String(e.startupContext||e.code||e.message).replace(/postgres(?:ql)?:\/\/[^\s]+/gi,'[URL oculta]'));process.exit(1);}
 
 app.server.listen(cfg.port, cfg.host, () => {
   console.log('\nStageHub en marcha. Direcciones de acceso:');
